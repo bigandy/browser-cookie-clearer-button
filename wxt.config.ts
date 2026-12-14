@@ -6,6 +6,7 @@ export default defineConfig({
     outDir: "dist",
     manifest: ({ browser }) => {
         return {
+            name: "Custom Storage Cleaner",
             browser_specific_settings: {
                 gecko: {
                     id: "@addon-example",
