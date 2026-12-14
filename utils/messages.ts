@@ -1,0 +1,8 @@
+
+export const messageTypes = {
+    DELETE_LOCALSTORAGE: 'DELETE_LOCALSTORAGE',
+    CLEAR_CACHE: 'CLEAR_CACHE',
+    ADD_SITE: "ADD_SITE",
+    REMOVE_SITE: "REMOVE_SITE",
+    GET_SITES: "GET_SITES"
+}
