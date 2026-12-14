@@ -103,12 +103,17 @@ export default defineBackground(() => {
     // If the user clicks on the icon, clear the cache.
     // Works only if there is no popup
     //
-    (import.meta.env.FIREFOX
-        ? browser.browserAction
-        : browser.action
-    ).onClicked.addListener(() => {
-        clearCache();
-    });
+    if (import.meta.env.FIREFOX) {
+        browser.browserAction.onClicked.addListener(() => {
+            clearCache();
+        });
+    }
+
+    if (import.meta.env.CHROME) {
+        browser.action.onClicked.addListener(() => {
+            clearCache();
+        });
+    }
 
     // Clear cache when Chrome starts
     browser.runtime.onStartup.addListener(clearCache);
