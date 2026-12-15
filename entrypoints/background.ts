@@ -11,13 +11,14 @@ export default defineBackground(() => {
             return;
         }
 
-        const browsingDataOpts = import.meta.env.FIREFOX
-            ? {
-                  hostnames: domains,
-              }
-            : {
-                  origins: domains.map((domain) => `https://${domain}`),
-              };
+        const browsingDataOpts =
+            import.meta.env.MANIFEST_VERSION === 2
+                ? {
+                      hostnames: domains,
+                  }
+                : {
+                      origins: domains.map((domain) => `https://${domain}`),
+                  };
 
         // @ts-expect-error It does not like origins: domains.map... WHO KNOWS!?!
         browser.browsingData.remove(browsingDataOpts, {
@@ -103,7 +104,7 @@ export default defineBackground(() => {
     // If the user clicks on the icon, clear the cache.
     // Works only if there is no popup
     //
-    (import.meta.env.FIREFOX
+    (import.meta.env.MANIFEST_VERSION === 2
         ? browser.browserAction
         : browser.action
     ).onClicked.addListener(() => {

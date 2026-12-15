@@ -1,10 +1,21 @@
 import { defineConfig } from "wxt";
 
+const permissions = [
+    "browsingData",
+    "activeTab",
+    "scripting",
+    "cookies",
+    "tabs",
+    "contentSettings",
+    "storage",
+];
+const permissionsV2 = permissions.filter((str) => str !== "contentSettings");
+
 // See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
     modules: ["@wxt-dev/module-svelte"],
     outDir: "dist",
-    manifest: ({ browser }) => {
+    manifest: ({ manifestVersion }) => {
         return {
             name: "Custom Storage Cleaner",
             browser_specific_settings: {
@@ -24,26 +35,7 @@ export default defineConfig({
                     48: "close-48.png",
                 },
             },
-            permissions:
-                browser === "chrome"
-                    ? [
-                          "browsingData",
-                          "activeTab",
-                          "scripting",
-                          "cookies",
-                          "tabs",
-                          "contentSettings",
-                          "storage",
-                      ]
-                    : [
-                          "browsingData",
-                          "activeTab",
-                          "scripting",
-                          "cookies",
-                          "tabs",
-                          // "contentSettings",
-                          "storage",
-                      ],
+            permissions: manifestVersion === 3 ? permissions : permissionsV2,
             host_permissions: ["<all_urls>"],
         };
     },
