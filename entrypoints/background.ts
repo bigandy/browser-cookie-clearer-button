@@ -113,4 +113,20 @@ export default defineBackground(() => {
 
     // Clear cache when Chrome starts
     browser.runtime.onStartup.addListener(clearCache);
+
+    // Add Context Menu
+    browser.runtime.onInstalled.addListener(() => {
+        browser.contextMenus.create({
+            id: "cookie-logout",
+            title: "Logout Sites",
+            // type: "normal",
+            // contexts: ["all"],
+        });
+    });
+
+    browser.contextMenus.onClicked.addListener(({ menuItemId }) => {
+        if (menuItemId === "cookie-logout") {
+            clearCache();
+        }
+    });
 });

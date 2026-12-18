@@ -8,6 +8,7 @@ const permissions = [
     "tabs",
     "contentSettings",
     "storage",
+    "contextMenus",
 ];
 const permissionsV2 = permissions.filter((str) => str !== "contentSettings");
 
